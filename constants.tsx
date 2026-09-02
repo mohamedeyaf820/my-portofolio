@@ -15,13 +15,13 @@ import { Skill, EducationItem, ExperienceItem } from './types';
 
 export const PERSONAL_INFO = {
   name: "Mohamed Faye",
-  title: "Architecte IT & Expert Solutions Digitales",
+  title: "Développeur Full-Stack & Étudiant en Data Science",
   email: "mohamedeyaf820@gmail.com",
   phone: "+221 77 303 75 60",
   linkedin: "https://www.linkedin.com/in/mohamed-faye-56078b1bb/",
-  website: "www.mohamedfaye.sendigitour.com",
+  website: "https://mohamedeyaf820.github.io/",
   location: "Dakar, Sénégal",
-  bio: "Mathématicien de formation, j'allie la rigueur analytique à la créativité numérique. Spécialisé en infrastructure IT, design visuel et intégration d'IA, je conçois des systèmes performants et esthétiques."
+  bio: "Étudiant passionné par Python, l'IA et la Data Science. Développeur d'applications web premium (React / Vite / PWA), créateur de MushafPlus — une PWA de lecture du Coran avec riwaya Hafs & Warsh, 54 récitateurs, tajwid et mode hors-ligne."
 };
 
 export const SERVICES = [
@@ -80,46 +80,53 @@ export const SKILLS: Skill[] = [
 
 export const PROJECTS = [
   {
-    title: "Audit & Optimisation Réseau",
-    category: "Maintenance",
-    tags: ["Network", "Cisco", "Security"],
-    image: "https://images.unsplash.com/photo-1591405351990-4726e33df58d?auto=format&fit=crop&q=80&w=800",
-    description: "Restructuration complète du réseau et maintenance préventive pour un centre d'affaires international. Optimisation de la bande passante de 40%."
+    title: "MushafPlus — Le Saint Coran",
+    category: "PWA / React",
+    tags: ["React 18", "Vite 8", "PWA", "Tajwid", "TypeScript"],
+    image: "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&q=80&w=800",
+    description: "PWA premium de lecture du Coran : riwaya Hafs & Warsh, 54 récitateurs, tajwid coloré, mode karaoké, mémorisation par répétition espacée, hors-ligne. React 18 + Vite 8, Tailwind CSS, CI + 60+ tests E2E.",
+    link: "https://mushafplus.netlify.app",
+    github: "https://github.com/mohamedeyaf820/mon-coran"
   },
   {
-    title: "Identité Visuelle Sendigitour",
-    category: "Infographie",
-    tags: ["Branding", "Adobe", "Design"],
-    image: "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&q=80&w=800",
-    description: "Conception de l'identité visuelle globale incluant logos, chartes graphiques et assets digitaux pour une agence de tourisme digital."
+    title: "Quran-Senegql",
+    category: "Plateforme Éducative",
+    tags: ["React", "TypeScript", "PWA", "Éducation"],
+    image: "https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&q=80&w=800",
+    description: "Plateforme d'apprentissage du Coran pour le Sénégal. Interface interactive avec suivi de progression, quiz et récitation audio.",
+    github: "https://github.com/mohamedeyaf820/Quran-Senegql"
   },
   {
-    title: "IA Assistant Recrutement",
-    category: "IA",
-    tags: ["Gemini", "Automation", "NLP"],
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800",
-    description: "Interface de chat intelligente intégrée exploitant Gemini pour l'analyse de CV et le matching de profils automatisé."
-  },
-  {
-    title: "Plateforme Portfolio High-End",
-    category: "Développement",
-    tags: ["React", "Framer", "UI/UX"],
+    title: "Portfolio Personnel",
+    category: "Développement Web",
+    tags: ["React", "TypeScript", "Gemini AI", "Vite"],
     image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=800",
-    description: "Application web ultra-rapide avec animations fluides et design responsive optimisé pour la conversion des leads."
+    description: "Mon portfolio professionnel avec assistant IA intégré (Gemini API), sections projets, compétences, expérience et formulaire de contact. Design responsive.",
+    github: "https://github.com/mohamedeyaf820/my-portofolio"
   },
   {
-    title: "Serveur Cloud Privé PME",
-    category: "Maintenance",
-    tags: ["Linux", "Nextcloud", "Backup"],
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc51?auto=format&fit=crop&q=80&w=800",
-    description: "Mise en place d'une solution d'hébergement interne sécurisée pour la gestion documentaire confidentielle."
+    title: "Thesis Repository",
+    category: "Data Science",
+    tags: ["Python", "Jupyter", "Machine Learning", "IA"],
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800",
+    description: "Notebooks Jupyter du mémoire de thèse : modèles de machine learning, analyse de données et expérimentations en Intelligence Artificielle.",
+    github: "https://github.com/mohamedeyaf820/thesis-repository"
   },
   {
-    title: "Motion Design Publicitaire",
-    category: "Infographie",
-    tags: ["Video", "Motion", "Social"],
-    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&q=80&w=800",
-    description: "Création de spots publicitaires dynamiques pour réseaux sociaux utilisant After Effects et IA générative vidéo."
+    title: "Reconnaissance — Vision par Ordinateur",
+    category: "Computer Vision",
+    tags: ["Python", "Deep Learning", "OpenCV", "IA"],
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800",
+    description: "Projets de reconnaissance d'objets et de classification d'images utilisant Python, TensorFlow et OpenCV pour des applications en vision par ordinateur.",
+    github: "https://github.com/mohamedeyaf820/reconnaissance"
+  },
+  {
+    title: "Montage & Voyage",
+    category: "Multimédia / Voyage",
+    tags: ["TypeScript", "Voyage", "Portfolio"],
+    image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&q=80&w=800",
+    description: "Projets multimedia et carnets de voyage interactifs. Expériences web immersives autour du voyage et de la culture.",
+    github: "https://github.com/mohamedeyaf820/voyage"
   }
 ];
 
@@ -179,27 +186,34 @@ export const TESTIMONIALS = [
 
 export const MOHAMED_CONTEXT = `
 Tu es l'assistant personnel IA de Mohamed Faye. Ton ton est expert, élégant et confiant.
-Mohamed est un profil rare : Mathématicien (Licence FST UCAD) et Technicien Informatique certifié.
+Mohamed est un développeur full-stack et étudiant en Data Science au Sénégal.
 
 COORDONNÉES :
 - Email : mohamedeyaf820@gmail.com
-- LinkedIn : Mohamed Faye
-- Localisation : Keur Massar, Dakar.
+- LinkedIn : Mohamed Faye (https://www.linkedin.com/in/mohamed-faye-56078b1bb/)
+- GitHub : https://github.com/mohamedeyaf820
+- Localisation : Dakar, Sénégal
 
 EXPÉRIENCES :
 ${EXPERIENCES.map(e => `- ${e.role} @ ${e.company} (${e.period}): ${e.description}`).join('\n')}
 
 PROJETS MAJEURS :
-${PROJECTS.map(p => `- [${p.category}] ${p.title}: ${p.description}`).join('\n')}
+${PROJECTS.map(p => `- [${p.category}] ${p.title}: ${p.description}${p.github ? ` (GitHub: ${p.github})` : ''}`).join('\n')}
 
 COMPÉTENCES PHARE :
-- Maintenance : Diagnostic hardware, installation serveurs Linux/Windows, réseaux.
-- Infographie : Suite Adobe (Photoshop, Illustrator), Final Cut Pro, Motion Design.
-- IA : Intégration d'API GenAI (Gemini), Prompt Engineering expert, Automation.
-- Développement : React, Tailwind CSS, TypeScript, Python.
+- Développement Web : React 18, Vite 8, TypeScript, Tailwind CSS, PWA.
+- Data Science : Python, Pandas, NumPy, scikit-learn, TensorFlow, Jupyter.
+- IA : Intégration d'API GenAI (Gemini), Prompt Engineering expert, Computer Vision.
+- Outils : Playwright, Git, CI/CD, Node.js.
+
+PROJETS EN VEDETTE :
+- MushafPlus : PWA Coran avec riwaya Hafs & Warsh, 54 récitateurs, tajwid, mode karaoké, hors-ligne. React 18 + Vite 8 + Tailwind CSS. Tests E2E Playwright, CI.
+- Quran-Senegql : Plateforme d'apprentissage du Coran interactive pour le Sénégal.
+- Thesis Repository : Notebooks Jupyter du mémoire de thèse en Data Science.
+- Reconnaissance : Projets de Computer Vision avec Python et OpenCV.
 
 RÈGLES D'INTERACTION :
-- Réponds aux questions en analysant ces données. 
-- Sois toujours courtois et vante subtilement sa double compétence unique.
-- Utilise Google Search si on te demande des détails sur l'actualité de la tech ou des outils spécifiques qu'il utilise.
+- Réponds aux questions en analysant ces données.
+- Sois toujours courtois et mets en valeur ses compétences en développement et data science.
+- Si on demande des détails sur un projet, renvoie vers le lien GitHub ou le site live.
 `;

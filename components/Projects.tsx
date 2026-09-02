@@ -1,14 +1,14 @@
 
 import React, { useState } from 'react';
 import { PROJECTS } from '../constants';
-import { ExternalLink, Filter, Sparkles, X, ChevronRight, ArrowRight } from 'lucide-react';
+import { ExternalLink, Filter, Sparkles, X, ChevronRight, ArrowRight, Github } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Projects: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState('Tous');
   const [selectedProject, setSelectedProject] = useState<typeof PROJECTS[0] | null>(null);
   
-  const categories = ['Tous', 'Maintenance', 'Infographie', 'IA', 'Développement'];
+  const categories = ['Tous', 'PWA / React', 'Développement Web', 'Data Science', 'Computer Vision', 'Multimédia / Voyage', 'Plateforme Éducative'];
 
   const filteredProjects = activeFilter === 'Tous' 
     ? PROJECTS 
@@ -89,8 +89,22 @@ const Projects: React.FC = () => {
                     Découvrir
                     <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform text-blue-400" />
                   </div>
-                  <div className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all">
-                    <Sparkles className="w-3 h-3 text-blue-500" />
+                  <div className="flex items-center gap-2">
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all hover:bg-white/10"
+                        aria-label={`Code source de ${project.title} sur GitHub`}
+                      >
+                        <Github className="w-3 h-3 text-blue-400" />
+                      </a>
+                    )}
+                    <div className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all">
+                      <Sparkles className="w-3 h-3 text-blue-500" />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -150,8 +164,19 @@ const Projects: React.FC = () => {
                 </div>
 
                 <div className="flex gap-4">
-                  <a href="#" className="flex-1 py-4 bg-white text-black rounded-2xl font-black text-center hover:bg-blue-600 hover:text-white transition-all">VOIR LE PROJET</a>
-                  <a href="#" className="flex-1 py-4 glass border-white/10 rounded-2xl font-black text-center hover:bg-white/10 transition-all">DOSSIER PDF</a>
+                  {selectedProject.link && (
+                    <a href={selectedProject.link} target="_blank" rel="noopener noreferrer" className="flex-1 py-4 bg-white text-black rounded-2xl font-black text-center hover:bg-blue-600 hover:text-white transition-all flex items-center justify-center gap-2">
+                      VOIR LE PROJET <ExternalLink className="w-4 h-4" />
+                    </a>
+                  )}
+                  {selectedProject.github && (
+                    <a href={selectedProject.github} target="_blank" rel="noopener noreferrer" className="flex-1 py-4 glass border-white/10 rounded-2xl font-black text-center hover:bg-white/10 transition-all flex items-center justify-center gap-2">
+                      <Github className="w-4 h-4" /> CODE SOURCE
+                    </a>
+                  )}
+                  {!selectedProject.link && !selectedProject.github && (
+                    <a href="#" className="flex-1 py-4 bg-white text-black rounded-2xl font-black text-center hover:bg-blue-600 hover:text-white transition-all">VOIR LE PROJET</a>
+                  )}
                 </div>
               </div>
             </motion.div>
