@@ -1,8 +1,9 @@
 
 import React, { useState, useEffect } from 'react';
 import { PERSONAL_INFO } from '../constants';
-import { Mail, Linkedin, MapPin, ChevronRight, Sparkles, MonitorSmartphone, MousePointer2 } from 'lucide-react';
+import { Mail, Linkedin, MapPin, ChevronRight, Sparkles, MonitorSmartphone, MousePointer2, Github, BookOpen } from 'lucide-react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { GitHubLive } from './GitHubLive';
 
 const Hero: React.FC = () => {
   const mouseX = useMotionValue(0);
@@ -68,13 +69,13 @@ const Hero: React.FC = () => {
           </motion.div>
 
           <h1 className="text-7xl md:text-[110px] font-black leading-[0.8] tracking-tighter text-white">
-            Vision<br />
-            <span className="gradient-text italic font-medium tracking-normal">Digitale</span>
+            Full-Stack<br />
+            <span className="gradient-text italic font-medium tracking-normal">& Data Science</span>
           </h1>
           
           <p className="text-xl text-slate-400 max-w-lg leading-relaxed font-light">
-            Expert en <span className="text-white font-bold">Solutions IT</span> & <span className="text-white font-bold">IA</span>. 
-            Je transforme des concepts abstraits en infrastructures concrètes et designs mémorables.
+            Développeur <span className="text-white font-bold">React / Vite / PWA</span> & étudiant en <span className="text-white font-bold">Data Science</span>. 
+            Je conçois des produits web premium — du code à l'expérience utilisateur.
           </p>
 
           <div className="flex flex-wrap gap-5 pt-4">
@@ -93,14 +94,27 @@ const Hero: React.FC = () => {
                 whileHover={{ scale: 1.1, rotate: 5, backgroundColor: 'rgba(59, 130, 246, 0.1)' }}
                 href={PERSONAL_INFO.linkedin} 
                 target="_blank" 
+                rel="noopener noreferrer"
                 className="w-16 h-16 glass rounded-2xl flex items-center justify-center text-slate-400 hover:text-blue-400 transition-all border-white/5"
+                aria-label="LinkedIn"
               >
                 <Linkedin className="w-7 h-7" />
               </motion.a>
               <motion.a 
                 whileHover={{ scale: 1.1, rotate: -5, backgroundColor: 'rgba(244, 114, 182, 0.1)' }}
+                href="https://github.com/mohamedeyaf820" 
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-16 h-16 glass rounded-2xl flex items-center justify-center text-slate-400 hover:text-white transition-all border-white/5"
+                aria-label="GitHub"
+              >
+                <Github className="w-7 h-7" />
+              </motion.a>
+              <motion.a 
+                whileHover={{ scale: 1.1, backgroundColor: 'rgba(168, 85, 247, 0.1)' }}
                 href={`mailto:${PERSONAL_INFO.email}`} 
-                className="w-16 h-16 glass rounded-2xl flex items-center justify-center text-slate-400 hover:text-pink-400 transition-all border-white/5"
+                className="w-16 h-16 glass rounded-2xl flex items-center justify-center text-slate-400 hover:text-purple-400 transition-all border-white/5"
+                aria-label="Email"
               >
                 <Mail className="w-7 h-7" />
               </motion.a>
@@ -113,8 +127,8 @@ const Hero: React.FC = () => {
               {PERSONAL_INFO.location}
             </div>
             <div className="flex items-center gap-2.5">
-              <MonitorSmartphone className="w-4 h-4 text-purple-500" />
-              IT & IA Spécialiste
+              <BookOpen className="w-4 h-4 text-purple-500" />
+              Data Science & Web Dev
             </div>
           </div>
         </motion.div>
@@ -123,52 +137,4 @@ const Hero: React.FC = () => {
           style={{ rotateX, rotateY, perspective: 1000 }}
           initial={{ opacity: 0, scale: 0.9, rotateY: 20 }}
           animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-          transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-          className="relative group lg:block hidden"
-        >
-          {/* Decorative Floating Card */}
-          <motion.div 
-            animate={{ y: [0, -15, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -top-12 -right-12 w-44 h-44 glass rounded-3xl flex flex-col items-center justify-center z-20 border-white/20 shadow-2xl backdrop-blur-xl"
-          >
-            <div className="w-14 h-14 bg-blue-500 rounded-full flex items-center justify-center mb-3 shadow-lg shadow-blue-500/50">
-              <Sparkles className="w-8 h-8 text-white" />
-            </div>
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Innovation</p>
-            <p className="text-xl font-bold">IA Ready</p>
-          </motion.div>
-          
-          <div className="absolute -inset-10 bg-gradient-to-tr from-blue-600 to-pink-600 rounded-[4rem] blur-[100px] opacity-10 group-hover:opacity-30 transition-opacity"></div>
-          
-          <div className="relative glass p-4 rounded-[4rem] border-white/10 overflow-hidden shadow-2xl backdrop-blur-3xl">
-            <div className="relative rounded-[3rem] overflow-hidden aspect-[4/5] bg-slate-900">
-               <img 
-                src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&q=80&w=1200" 
-                alt="Modern Tech Workspace"
-                className="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-1000 scale-105 group-hover:scale-100"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-              
-              <div className="absolute bottom-10 left-10 right-10">
-                <div className="glass p-6 rounded-[2rem] border-white/20 backdrop-blur-2xl translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                  <h3 className="text-2xl font-black mb-1">Architecture de Demain</h3>
-                  <p className="text-xs text-slate-300 font-medium">Design & Performance sans compromis.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Floating UI Dots */}
-          <div className="absolute top-1/4 -left-6 flex flex-col gap-3">
-             {[1,2,3].map(i => (
-               <div key={i} className={`w-3 h-3 rounded-full bg-blue-500 shadow-lg shadow-blue-500/50 animate-pulse`} style={{ animationDelay: `${i*0.5}s` }}></div>
-             ))}
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
-};
-
-export default Hero;
+          transition={{ duration: 1.5, ease: [0.16, 1

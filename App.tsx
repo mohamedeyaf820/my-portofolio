@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import { Sparkles, ChevronRight } from 'lucide-react';
 import Hero from './components/Hero';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
@@ -9,6 +10,8 @@ import Testimonials from './components/Testimonials';
 import Footer from './components/Footer';
 import ChatAssistant from './components/ChatAssistant';
 import Services from './components/Services';
+import { GitHubLive } from './components/GitHubLive';
+import { Blog } from './components/Blog';
 
 const App: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -45,11 +48,33 @@ const App: React.FC = () => {
 
       <main>
         <Hero />
+        <section id="github-live" className="py-24 px-6 max-w-7xl mx-auto relative">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+            <div className="lg:col-span-1 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs font-bold uppercase tracking-widest">
+                <Sparkles className="w-3 h-3" />
+                En direct
+              </div>
+              <h2 className="text-4xl md:text-5xl font-black tracking-tight">GitHub en <span className="gradient-text">temps réel</span></h2>
+              <p className="text-slate-400 leading-relaxed">
+                Mes derniers dépôts publics, récupérés via l'API GitHub. Stars, langages et activité à jour.
+              </p>
+              <a href="https://github.com/mohamedeyaf820" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 glass border border-white/10 rounded-full font-black text-sm hover:bg-white/5 transition-all">
+                Voir mon profil complet
+                <ChevronRight className="w-4 h-4" />
+              </a>
+            </div>
+            <div className="lg:col-span-2">
+              <GitHubLive />
+            </div>
+          </div>
+        </section>
         <Education />
         <Services />
         <Projects />
         <Skills />
         <Testimonials />
+        <Blog />
         <Contact />
       </main>
 
