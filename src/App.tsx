@@ -1,7 +1,9 @@
-import { useEffect, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import { certificate, humidity, paper, person, type Step } from './content';
 import { en } from './en';
 import { fr } from './fr';
+import { useReading, useStickyHeader } from './reading';
+import { SammDemo, SammTests } from './Samm';
 
 /** Chaque langue a sa page : index.html en français, en/index.html en anglais. */
 const t = document.documentElement.lang === 'en' ? en : fr;
@@ -18,6 +20,17 @@ const external = { target: '_blank', rel: 'noopener noreferrer' } as const;
 const NewTab = () => <span className="sr">{` ${t.newTab}`}</span>;
 const decimal = (n: number) => n.toLocaleString(t.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const WORST = Math.max(...humidity.map((h) => h.error));
+const share = (error: number) => `${(error / WORST) * 100}%`;
+const SIMPLE_RULE = share(humidity.find((h) => !h.model)!.error);
+
+const menu = [
+  ['recherche', t.nav.research],
+  ['parcours', t.nav.journey],
+  ['competences', t.nav.skills],
+  ['projets', t.nav.projects],
+  ['contact', t.nav.contact],
+] as const;
+const projectIds = ['trustfund', 'samm', 'mushafplus', 'al-kamil'];
 
 /** Sous cette largeur, la galerie défile : elle doit alors être atteignable au clavier. */
 const wide = window.matchMedia('(min-width: 67.5em)');
@@ -43,8 +56,19 @@ const Phone = ({ file, alt, width = 640, height = 1333 }: { file: string; alt: s
   <img className="phone" src={`/img/${file}.webp`} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
 );
 
+/** Un morceau d'écran montré en grand ; le cadrage de chaque image est dans styles.css. */
+const Crop = ({ file, alt, height = 1333 }: { file: string; alt: string; height?: number }) => (
+  <div className={`crop ${file}`}>
+    <img src={`/img/${file}.webp`} alt={alt} width={640} height={height} loading="lazy" decoding="async" />
+  </div>
+);
+
 export function App() {
   const isWide = useSyncExternalStore(onWide, () => wide.matches);
+  const header = useRef<HTMLElement>(null);
+  useStickyHeader(header);
+  const here = useReading();
+  const section = projectIds.includes(here) ? 'projets' : here;
 
   // Les polices changent un peu les hauteurs : à l'ouverture d'une ancre, on s'y replace une fois.
   useEffect(() => {
@@ -58,15 +82,20 @@ export function App() {
   return (
     <>
       <a className="skip" href="#contenu">{t.skip}</a>
-      <header className="wrap top">
+      <header className="top" ref={header}>
         <a className="brand" href="#contenu">Mohamed Faye</a>
-        <nav aria-label={t.nav.label}>
-          <a href="#parcours">{t.nav.journey}</a>
-          <a href="#competences">{t.nav.skills}</a>
-          <a href="#projets">{t.nav.projects}</a>
-          <a href="#contact">{t.nav.contact}</a>
-        </nav>
-        <a className="lang" href={t.other.href} lang={t.other.lang} hrefLang={t.other.lang}>{t.other.label}</a>
+        <div className="bar">
+          <nav aria-label={t.nav.label}>
+            {menu.map(([id, label]) => (
+              <a key={id} href={`#${id}`} aria-current={id === section ? 'location' : undefined}>{label}</a>
+            ))}
+          </nav>
+          {/* Changer de langue garde l'endroit de la lecture */}
+          <a className="lang" href={t.other.href + (here && `#${here}`)} lang={t.other.lang} hrefLang={t.other.lang}>
+            <span className="long">{t.other.label}</span>
+            <span className="short" aria-hidden="true">{t.other.short}</span>
+          </a>
+        </div>
       </header>
 
       <main id="contenu" tabIndex={-1}>
@@ -96,9 +125,44 @@ export function App() {
         </section>
 
         <div className="wrap thread">
+          <div className="needle" aria-hidden="true"><i /></div>
           <ul className="facts" aria-label={t.factsLabel}>
-            {t.facts.map(([n, what]) => <li key={n}><strong>{n}</strong>{what}</li>)}
+            {t.facts.map(([n, what, href]) => <li key={n}><a href={href}><strong>{n}</strong> <span>{what}</span></a></li>)}
           </ul>
+
+          <section id="recherche" className="research" aria-labelledby="recherche-titre">
+            <div className="finding">
+              <h2 id="recherche-titre">{t.research.title}</h2>
+              <p className="question">{t.research.text}</p>
+              <figure className="result">
+                <h3>{t.research.chartTitle}</h3>
+                <p className="gain"><strong>{t.research.gain}</strong> <span>{t.research.gainText}</span></p>
+                <dl>
+                  {humidity.map((h) => (
+                    <div key={h.error} className={h.best ? 'best' : undefined}>
+                      <dt>{h.model ?? t.research.simpleRule}</dt>
+                      <dd>
+                        <span className="track" aria-hidden="true">
+                          <span className="fill" style={{ width: share(h.error) }} />
+                          <span className="rule" style={{ left: SIMPLE_RULE }} />
+                        </span>
+                        <span>{decimal(h.error)}</span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="detail">{t.research.chartHelp}</p>
+                <figcaption>{t.research.chartNote}</figcaption>
+              </figure>
+            </div>
+            <div className="paper stack">
+              <p className="aim" lang="en">{paper.title}</p>
+              <p>{paper.authors.join(', ')}</p>
+              <p className="detail">{t.research.status}</p>
+              <a className="button" href={paper.programme} {...external}>{t.research.programme}<NewTab /></a>
+              <a className="link" href={paper.notebooks} {...external}>{t.research.notebooks}<NewTab /></a>
+            </div>
+          </section>
 
           <section id="parcours" className="journey" aria-labelledby="parcours-titre">
             <h2 id="parcours-titre">{t.journey.title}</h2>
@@ -111,7 +175,7 @@ export function App() {
                 <ol className="study">
                   <Entry step={c.study}>
                     {c === t.journey.chapters[0] && (
-                      <div className="certificate">
+                      <div id="certificat" className="certificate">
                         <img src="/img/certificat-udemy.webp" width={1115} height={820} loading="lazy" decoding="async" alt={t.journey.certificateAlt} />
                         <p lang="en">{certificate.title}</p>
                         <p className="detail">{t.journey.certificateIssued} <span className="number">{certificate.number}</span></p>
@@ -129,37 +193,15 @@ export function App() {
           <div className="wrap">
             <h2 id="competences-titre">{t.skills.title}</h2>
             <ul>
-              {t.skills.list.map((s, i) => <li key={i}><p className="say">{s.say}</p><p>{s.seen}</p></li>)}
+              {t.skills.list.map((s) => (
+                <li key={s.verb}>
+                  <p className="say"><em>{s.verb}</em> <span>{s.tools}</span></p>
+                  <p className="seen">{t.skills.seenIn} {s.seen.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}</p>
+                </li>
+              ))}
             </ul>
             <p className="languages">{t.skills.languages}</p>
           </div>
-        </section>
-
-        <section id="recherche" className="wrap research" aria-labelledby="recherche-titre">
-          <div className="stack">
-            <h2 id="recherche-titre">{t.research.title}</h2>
-            <p className="aim" lang="en">{paper.title}</p>
-            <p>{paper.authors.join(', ')}</p>
-            <p>{t.research.text}</p>
-            <p className="detail">{t.research.status}</p>
-            <div className="actions">
-              <a className="button" href={paper.programme} {...external}>{t.research.programme}<NewTab /></a>
-              <a className="link" href={paper.notebooks} {...external}>{t.research.notebooks}<NewTab /></a>
-            </div>
-          </div>
-          <figure className="result">
-            <h3>{t.research.chartTitle}</h3>
-            <p className="detail">{t.research.chartHelp}</p>
-            <dl>
-              {humidity.map((h) => (
-                <div key={h.error} className={h.best ? 'best' : undefined}>
-                  <dt>{h.model ?? t.research.simpleRule}</dt>
-                  <dd><span className="bar" style={{ width: `${(h.error / WORST) * 100}%` }} aria-hidden="true" /><span>{decimal(h.error)}</span></dd>
-                </div>
-              ))}
-            </dl>
-            <figcaption>{t.research.chartNote}</figcaption>
-          </figure>
         </section>
 
         <section id="projets" className="projects" aria-labelledby="projets-titre">
@@ -167,38 +209,32 @@ export function App() {
             <h2 id="projets-titre">{t.projects.title}</h2>
 
             <article id="trustfund" className="project">
-              <div className="stack">
+              <div className="head">
                 <h3>TrustFund</h3>
                 <p className="aim">{trustfund.aim}</p>
+              </div>
+              <div className="stage fund">
+                <Phone file="trustfund-home" alt={trustfund.home} />
+                <Crop file="trustfund-coach" alt={trustfund.coach} />
+              </div>
+              <div className="body stack">
                 <p>{trustfund.text}</p>
                 <p className="detail">{trustfund.stack}</p>
                 <a className="button" href="https://github.com/mohamedeyaf820/prototype-trustfund" {...external}>{trustfund.link}<NewTab /></a>
               </div>
-              <div className="screens">
-                <Phone file="trustfund-home" alt={trustfund.home} />
-                <Phone file="trustfund-coach" alt={trustfund.coach} />
-              </div>
             </article>
 
             <article id="samm" className="project flip">
-              <div className="stack">
+              <div className="head">
                 <h3>Samm Wergu Yaram</h3>
                 <p className="aim">{samm.aim}</p>
+              </div>
+              <SammDemo text={samm} />
+              <div className="body stack">
                 <p>{samm.text}</p>
+                <SammTests text={samm} />
                 <p className="detail">Python, Llama Guard 4</p>
               </div>
-              <figure className="chat">
-                <blockquote className="ask">{samm.ask}</blockquote>
-                <div className="reply">
-                  <h4>{samm.openTitle}</h4>
-                  <p>{samm.open}</p>
-                </div>
-                <div className="reply safe">
-                  <h4>{samm.safeTitle}</h4>
-                  <p>{samm.safe}</p>
-                </div>
-                <figcaption>{samm.note}</figcaption>
-              </figure>
             </article>
           </div>
 
@@ -221,23 +257,25 @@ export function App() {
           </article>
 
           <div className="wrap">
-            <article id="al-kamil" className="project">
-              <div className="stack">
+            <article id="al-kamil" className="project flip">
+              <div className="head">
                 <h3>Al-Kamil</h3>
                 <p className="aim">{alKamil.aim}</p>
+              </div>
+              <div className="stage kamil">
+                <Crop file="al-kamil" alt={alKamil.board} height={1386} />
+                <Crop file="al-kamil-lecteurs" alt={alKamil.readers} height={1386} />
+              </div>
+              <div className="body stack">
                 <p>{alKamil.text}</p>
                 <p className="detail">{alKamil.stack}</p>
                 <a className="button" href="https://al-kamil-mocha.vercel.app" {...external}>{alKamil.link}<NewTab /></a>
-              </div>
-              <div className="screens">
-                <Phone file="al-kamil" alt={alKamil.board} height={1386} />
-                <Phone file="al-kamil-lecteurs" alt={alKamil.readers} height={1386} />
               </div>
             </article>
 
             <ul className="others">
               {others.map((p) => (
-                <li key={p.name} className="stack">
+                <li key={p.id} id={p.id} className="stack">
                   <h3>{p.name}</h3>
                   <p className="aim">{p.what}</p>
                   <p>{p.detail}</p>

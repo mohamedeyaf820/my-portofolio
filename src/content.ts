@@ -55,12 +55,15 @@ export interface Chapter {
   study: Step;
 }
 
+/** Un verbe, ses outils, et les travaux de la page où il a servi. */
 export interface Skill {
-  say: ReactNode;
-  seen: string;
+  verb: string;
+  tools: ReactNode;
+  seen: Link[];
 }
 
 export interface OtherProject {
+  id: string;
   name: string;
   what: string;
   detail: string;
