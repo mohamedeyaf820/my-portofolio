@@ -1,123 +1,32 @@
-
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mohamed Faye | Portfolio Visionnaire</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
-    <style>
-      :root {
-        --accent: #3b82f6;
-        --accent-secondary: #a78bfa;
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mohamed Faye, data scientist à Dakar</title>
+    <meta name="description" content="Mohamed Faye, data scientist à Dakar : parcours, article présenté à IEEE iThings 2026, certification en agents d’IA, et projets TrustFund, Samm Wergu Yaram et MushafPlus." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:title" content="Mohamed Faye, data scientist" />
+    <meta property="og:description" content="Prédiction à partir de capteurs, IA appliquée à la santé et à l’épargne, applications en ligne." />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mohamed Faye",
+        "jobTitle": "Data scientist",
+        "alumniOf": ["AIMS Sénégal", "Université Cheikh Anta Diop"],
+        "address": { "@type": "PostalAddress", "addressLocality": "Dakar", "addressCountry": "SN" },
+        "sameAs": ["https://github.com/mohamedeyaf820", "https://www.linkedin.com/in/mohamed-faye-56078b1bb/"]
       }
-      body {
-        font-family: 'Plus Jakarta Sans', sans-serif;
-        background-color: #020617;
-        color: #f8fafc;
-        cursor: default;
-      }
-      h1, h2, h3, .font-heading {
-        font-family: 'Space Grotesk', sans-serif;
-      }
-      .glass {
-        background: rgba(255, 255, 255, 0.03);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-      }
-      .glass-card:hover {
-        background: rgba(255, 255, 255, 0.06);
-        border-color: rgba(59, 130, 246, 0.3);
-      }
-      .gradient-text {
-        background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-      .bg-grid {
-        background-size: 60px 60px;
-        background-image: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
-      }
-      .glow-orbit {
-        position: absolute;
-        border-radius: 50%;
-        filter: blur(100px);
-        z-index: 0;
-        pointer-events: none;
-      }
-      .grain {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        z-index: 9999;
-        pointer-events: none;
-        opacity: 0.04;
-        background-image: url("https://grainy-gradients.vercel.app/noise.svg");
-      }
-      ::-webkit-scrollbar {
-        width: 6px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #020617;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #1e293b;
-        border-radius: 10px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #334155;
-      }
-      @keyframes float {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-20px); }
-      }
-      .animate-float {
-        animation: float 6s ease-in-out infinite;
-      }
-      .marquee {
-        display: flex;
-        overflow: hidden;
-        user-select: none;
-        gap: 2rem;
-        mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-      }
-      .marquee-content {
-        flex-shrink: 0;
-        display: flex;
-        justify-content: space-around;
-        gap: 2rem;
-        min-width: 100%;
-        animation: scroll 30s linear infinite;
-      }
-      @keyframes scroll {
-        from { transform: translateX(0); }
-        to { transform: translateX(-100%); }
-      }
-    </style>
-    <script type="importmap">
-{
-  "imports": {
-    "react": "https://esm.sh/react@19.0.0",
-    "react-dom": "https://esm.sh/react-dom@19.0.0",
-    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
-    "lucide-react": "https://esm.sh/lucide-react@0.475.0?external=react",
-    "@google/genai": "https://esm.sh/@google/genai@1.34.0",
-    "framer-motion": "https://esm.sh/framer-motion@11.11.11?external=react,react-dom",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/"
-  }
-}
-</script>
+    </script>
   </head>
-  <body class="antialiased overflow-x-hidden bg-grid bg-[#020617]">
-    <div class="grain"></div>
+  <body>
     <div id="root"></div>
-    <script type="module" src="index.tsx"></script>
+    <noscript>Mohamed Faye, data scientist à Dakar. Écrivez à mohamed.faye@aims-senegal.org ou mohamedeyaf820@gmail.com. Ce site a besoin de JavaScript.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

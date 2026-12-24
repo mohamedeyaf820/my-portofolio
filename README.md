@@ -1,59 +1,41 @@
-<div align="center">
-<img width="1200" height="475" alt="Portfolio Banner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Portfolio de Mohamed Faye
 
-# Portfolio — Mohamed Faye
+Data scientist à Dakar, mathématicien de formation.
 
-**Mon portfolio professionnel** : développeur full-stack & étudiant en Data Science à Dakar, Sénégal.
+## Contenu
 
-🌐 **En ligne** : [mohamedeyaf820.github.io](https://mohamedeyaf820.github.io/)
-💼 **LinkedIn** : [Mohamed Faye](https://www.linkedin.com/in/mohamed-faye-56078b1bb/)
-💻 **GitHub** : [@mohamedeyaf820](https://github.com/mohamedeyaf820)
+- **Parcours** : stage à l'AIMS Jemmal Incubator (jusqu'au 1er février 2027), Master à AIMS Sénégal (domaine machine learning), Master 1 et licence à l'UCAD
+- **Certification** : *AI Engineer Agentic Track: The Complete Agent & MCP Course* ([vérifier](https://www.udemy.com/certificate/UC-b89de452-fca3-4d9a-9a4b-11802537c5ec/))
+- **MushafPlus** : lire le Coran en Hafs ou en Warsh, l'écouter et prier à l'heure ([mushafplus.com](https://mushafplus.com))
+- **Samm Wergu Yaram** : sécuriser un assistant de santé publique, hackathon Deep Learning IndabaX Sénégal 2026
+- **Article IEEE iThings 2026** : *Machine Learning for Agricultural Variable Prediction in Wireless Sensor Networks and IoT Environments: A Comparative Study with Statistical Validation* ([programme](https://ieee-cybermatics2026.org/program/cybermatics#ithings-2)), publication à venir
+- **TrustFund**, **Sama Certif**, **Al-Kamil**, **Waraqa Studio**
 
----
-
-## ✨ Ce portfolio présente
-
-- **MushafPlus** — PWA premium de lecture du Coran (React 18 + Vite 8, riwaya Hafs & Warsh, 54 récitateurs, tajwid, hors-ligne)
-- **Quran-Senegql** — Plateforme éducative d'apprentissage du Coran
-- **Thesis Repository** — Notebooks Jupyter du mémoire de thèse (Data Science)
-- **Reconnaissance** — Computer Vision avec Python et OpenCV
-- **Voyage & Montage** — Projets multimédia interactifs
-- **Plus de 60 tests E2E** sur les projets principaux, CI/CD sur GitHub Actions
-
-## 🛠️ Stack
-
-- **React 18** + **TypeScript** + **Vite**
-- **Tailwind CSS** + **Framer Motion**
-- **Lucide React** (icônes)
-- **Gemini AI** (assistant conversationnel)
-
-## 🚀 Démarrage
-
-**Pré-requis** : Node.js
+## Démarrer
 
 ```bash
-# 1. Installer les dépendances
 npm install
-
-# 2. Configurer la clé API Gemini dans .env.local
-GEMINI_API_KEY=your_gemini_api_key_here
-
-# 3. Lancer le serveur de dev
-npm run dev
+npm run dev      # http://localhost:3000
+npm run build    # vérifie les types, puis génère dist/
 ```
 
-## 📦 Build
+React, TypeScript et Vite. Aucune clé à fournir.
 
-```bash
-npm run build
-```
+## Modifier
 
-Le build est généré dans le dossier `dist/`.
+- Textes : `src/fr.tsx` et `src/en.tsx`. Changez les deux : la compilation échoue s'il manque une traduction.
+- Contact, liens de l'article et du certificat, résultats, fin du stage : `src/content.ts`
+- Structure de la page : `src/App.tsx`
+- Titre et description pour Google : `index.html` (français) et `en/index.html` (anglais)
+- Couleurs, tailles et mise en page : `src/styles.css`
+- Portrait et écrans : `public/img/`
 
-## 🤝 Contact
+Quand l'article sera publié, ajoutez son lien dans `paper` (`src/content.ts`) et changez `research.status` dans les deux langues.
 
-- **Email** : mohamedeyaf820@gmail.com
-- **LinkedIn** : [Mohamed Faye](https://www.linkedin.com/in/mohamed-faye-56078b1bb/)
-- **GitHub** : [@mohamedeyaf820](https://github.com/mohamedeyaf820)
-- **Localisation** : Dakar, Sénégal
+## Langues
+
+Le site a deux pages : `/` en français et `/en/` en anglais. Pour que Google les relie, la compilation a besoin de l'adresse du site : Vercel la fournit seul, ailleurs définissez `SITE_URL`.
+
+## Contact
+
+[mohamed.faye@aims-senegal.org](mailto:mohamed.faye@aims-senegal.org), [mohamedeyaf820@gmail.com](mailto:mohamedeyaf820@gmail.com), [LinkedIn](https://www.linkedin.com/in/mohamed-faye-56078b1bb/), [GitHub](https://github.com/mohamedeyaf820)
