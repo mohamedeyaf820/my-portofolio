@@ -29,6 +29,7 @@ React, TypeScript et Vite. Aucune clé à fournir.
 - Titre et description pour Google : `index.html` (français) et `en/index.html` (anglais)
 - Couleurs, tailles et mise en page : `src/styles.css`
 - Portrait et écrans : `public/img/`
+- Aperçu affiché sur WhatsApp et LinkedIn : `public/img/partage-fr.jpg` et `partage-en.jpg` (1200 × 630), à refaire si le portrait change
 
 Quand l'article sera publié, ajoutez son lien dans `paper` (`src/content.ts`) et changez `research.status` dans les deux langues.
 
