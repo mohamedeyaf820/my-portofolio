@@ -69,6 +69,14 @@ export function App() {
   useStickyHeader(header);
   const here = useReading();
   const section = projectIds.includes(here) ? 'projets' : here;
+  const nav = useRef<HTMLElement>(null);
+
+  // Sur téléphone, le menu glisse pour garder la section lue sous les yeux.
+  useEffect(() => {
+    const el = nav.current!;
+    const link = el.querySelector<HTMLElement>('[aria-current]');
+    el.scrollTo({ left: link ? link.offsetLeft - (el.clientWidth - link.offsetWidth) / 2 : 0 });
+  }, [section]);
 
   // Les polices changent un peu les hauteurs : à l'ouverture d'une ancre, on s'y replace une fois.
   useEffect(() => {
@@ -85,7 +93,7 @@ export function App() {
       <header className="top" ref={header}>
         <a className="brand" href="#contenu">Mohamed Faye</a>
         <div className="bar">
-          <nav aria-label={t.nav.label}>
+          <nav aria-label={t.nav.label} ref={nav}>
             {menu.map(([id, label]) => (
               <a key={id} href={`#${id}`} aria-current={id === section ? 'location' : undefined}>{label}</a>
             ))}
