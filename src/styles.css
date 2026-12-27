@@ -68,19 +68,22 @@ main:focus { outline: none; }
 /* En-tête : le nom défile, le menu et la langue restent ; l'ourlet se brode à mesure qu'on lit */
 .top { display: contents; }
 .top a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; text-underline-offset: 6px; }
-.top .brand { margin-left: var(--edge); padding-top: 4px; font: 800 1.375rem/1 var(--serif); letter-spacing: -0.02em; }
+.top .brand { margin-left: var(--edge); padding-block: 4px; font: 800 1.375rem/1.2 var(--serif); letter-spacing: -0.02em; }
 .top .brand:hover { text-decoration: underline; }
 .bar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 var(--edge) 8px; background: #fff; }
 .loose .bar, .loose .top { position: relative; }
 .bar::before, .bar::after { content: ''; position: absolute; inset: auto 0 0; height: 8px; background: var(--hem-pale) left top / 16px 8px; }
 .bar::after { background-image: var(--hem); }
-.bar nav { flex: 1; display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 4px; }
-.bar nav a { position: relative; font-size: min(0.875rem, 3.7vw); }
+/* Sur téléphone, le menu glisse sur une ligne au lieu de rétrécir le texte ; il s'efface avant la langue */
+.bar nav { position: relative; flex: 1; min-width: 0; display: flex; column-gap: 14px; margin-left: calc(-1 * var(--edge)); padding-inline: var(--edge) 20px; overflow: auto hidden; scrollbar-width: none; }
+.bar nav::-webkit-scrollbar { display: none; }
+.bar nav a:focus-visible { outline-offset: -3px; }
+.bar nav a { position: relative; flex: none; justify-content: center; min-width: 44px; font-size: 1rem; }
 .bar nav a::after { content: ''; position: absolute; inset: auto 0 5px; height: 3px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-out); }
 .bar nav a:hover::after { background: var(--blue); transform: none; }
 .bar nav a[aria-current]::after { background: var(--orange); transform: none; }
-.bar nav a[href='#recherche'] { display: none; }
-.bar .lang { justify-content: end; min-width: 44px; color: var(--blue-ink); font-size: min(0.9375rem, 4vw); text-decoration: underline; text-decoration-thickness: 1px; }
+.bar .lang { position: relative; flex: none; justify-content: end; min-width: 44px; color: var(--blue-ink); font-size: 1rem; text-decoration: underline; text-decoration-thickness: 1px; }
+.bar .lang::before { content: ''; position: absolute; inset-block: 0; right: 100%; width: 24px; background: linear-gradient(to right, #fff0, #fff 78%); pointer-events: none; }
 .bar .lang:hover { text-decoration-thickness: 2px; }
 .bar .long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
@@ -247,7 +250,6 @@ main:focus { outline: none; }
 
 @media (max-width: 18.99em) { .facts { grid-template-columns: minmax(0, 1fr); } .facts li:nth-child(n) { border-left: 0; } .facts li:nth-child(n) a { padding-left: 0; } .facts li + li { border-top: 1px solid var(--line); } h1, h3, h4 { hyphens: auto; } }
 @media (min-width: 19em) { .say b { white-space: nowrap; } }
-@media (min-width: 22.5em) { .bar nav a { justify-content: center; min-width: 44px; } }
 
 @media (min-width: 43.75em) {
   body { font-size: 1.0625rem; line-height: 1.6; }
@@ -259,9 +261,10 @@ main:focus { outline: none; }
   .aim { font-size: 1.25rem; }
   .bar { position: static; flex-wrap: wrap; padding: 0; column-gap: min(18px, 1.6vw); }
   .bar::before, .bar::after { content: none; }
-  .bar nav { flex: 0 1 auto; column-gap: min(18px, 1.6vw); }
-  .bar nav a { font-size: 1rem; }
-  .bar .lang { padding-left: min(18px, 1.6vw); border-left: 1px solid var(--line); font-size: 1rem; }
+  .bar nav { flex: 0 1 auto; flex-wrap: wrap; column-gap: min(18px, 1.6vw); margin: 0; padding: 0; overflow: visible; }
+  .bar nav a:focus-visible { outline-offset: 3px; }
+  .bar .lang::before { content: none; }
+  .bar .lang { padding-left: min(18px, 1.6vw); border-left: 1px solid var(--line); }
   .bar .long { position: static; width: auto; height: auto; clip-path: none; }
   .bar .short { display: none; }
   .hero .button { padding-inline: 24px; font-size: 1.0625rem; }
@@ -294,7 +297,9 @@ main:focus { outline: none; }
   .others { grid-template-columns: 1fr 1fr; gap: 48px; }
 }
 
-@media (min-width: 51em) { .bar nav a[href='#recherche'] { display: inline-flex; } }
+
+/* Petite tablette : tout l'en-tête tient sur une ligne */
+@media (min-width: 43.75em) and (max-width: 47.99em) { .top .brand { font-size: 1.25rem; } .bar, .bar nav { column-gap: 9px; } .bar .lang { padding-left: 9px; } .bar .long { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); } .bar .short { display: inline; } }
 
 /* À partir d'ici la broderie quitte le bord et sépare ce que j'ai fait (à gauche) des titres et diplômes (à droite) */
 @media (min-width: 48em) {
@@ -395,7 +400,7 @@ main:focus { outline: none; }
 
 /* Mouvement : décor seulement, le texte n'attend jamais. Sans défilement animé, la broderie est entière. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  html, .bar nav { scroll-behavior: smooth; }
   .scene::before { animation: sew-down 900ms var(--ease-in-out) both; }
   @supports (animation-timeline: view()) {
     .thread::after { animation: sew-down linear both; animation-timeline: --fil-y; animation-range: cover; }
